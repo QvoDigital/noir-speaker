@@ -1,0 +1,53 @@
+.press {
+  padding: var(--sp-32) var(--sp-8);
+  background: var(--void);
+}
+
+.press-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-8);
+}
+
+.press-quote {
+  padding: var(--sp-8) 0 0;
+  border-top: 1px solid var(--line-strong);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.press-quote--offset {
+  margin-top: var(--sp-16);
+}
+
+.press-quote blockquote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--bone);
+}
+
+.press-quote figcaption {
+  margin-top: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.press-quote figcaption span {
+  color: var(--smoke);
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+
+@media (max-width: 900px) {
+  .press { padding: var(--sp-24) var(--sp-5); }
+  .press-grid { grid-template-columns: 1fr; gap: var(--sp-12); }
+  .press-quote--offset { margin-top: 0; }
+}

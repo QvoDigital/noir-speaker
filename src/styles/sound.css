@@ -1,0 +1,86 @@
+.sound {
+  padding: var(--sp-32) var(--sp-8);
+  background: linear-gradient(180deg, var(--ink) 0%, var(--void) 100%);
+}
+
+.sound-stage {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  position: relative;
+}
+
+#sound-canvas {
+  width: 100%;
+  height: min(46vh, 420px);
+  display: block;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 50% 60%, rgba(201,162,75,0.05), transparent 70%);
+}
+
+.sound-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  margin-top: var(--sp-8);
+  flex-wrap: wrap;
+}
+
+.btn-sound-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--void);
+  flex: none;
+}
+
+.btn-sound[aria-pressed="true"] .btn-sound-icon {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.6; }
+}
+
+.sound-vol {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+
+.sound-vol input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 1px;
+  background: var(--line-strong);
+  outline: none;
+}
+
+.sound-vol input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brass);
+  cursor: pointer;
+}
+
+.sound-vol input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--brass);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .sound { padding: var(--sp-24) var(--sp-5); }
+}

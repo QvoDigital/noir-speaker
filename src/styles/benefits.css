@@ -1,0 +1,100 @@
+.benefits {
+  padding: var(--sp-32) var(--sp-8);
+  background: var(--void);
+}
+
+.benefits-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--sp-4);
+}
+
+.benefit-card {
+  position: relative;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--sp-8);
+  overflow: hidden;
+  transition: border-color var(--dur-med) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  grid-column: span 3;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.benefit-card:hover {
+  border-color: var(--brass-dim);
+}
+
+.benefit-card--lg {
+  grid-column: span 4;
+  min-height: 360px;
+}
+
+.benefit-card:not(.benefit-card--lg):not(.benefit-card--wide) {
+  grid-column: span 2;
+}
+
+.benefit-card--wide {
+  grid-column: span 4;
+}
+
+.benefit-media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  transform: scale(1.05);
+  transition: transform 0.8s var(--ease-out), opacity var(--dur-med) var(--ease-out);
+}
+
+.benefit-card:hover .benefit-media {
+  transform: scale(1.12);
+  opacity: 0.55;
+}
+
+.benefit-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20,17,13,0.1) 0%, rgba(20,17,13,0.92) 78%);
+  pointer-events: none;
+}
+
+.benefit-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.benefit-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--bone);
+  margin-bottom: var(--sp-3);
+  max-width: 20ch;
+}
+
+.benefit-copy p {
+  color: var(--bone-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 40ch;
+}
+
+@media (max-width: 980px) {
+  .benefits { padding: var(--sp-24) var(--sp-5); }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .benefit-card,
+  .benefit-card--lg,
+  .benefit-card--wide,
+  .benefit-card:not(.benefit-card--lg):not(.benefit-card--wide) {
+    grid-column: span 1;
+    min-height: 240px;
+  }
+}

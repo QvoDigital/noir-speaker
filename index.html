@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NOIR — Sound cut from shadow.</title>
+  <meta name="description" content="NOIR is a wireless speaker designed the way a scene is lit — one true source of light, everything else in shadow. Aircraft aluminum, walnut, brass. Built for the room after the lights go down." />
+  <meta name="theme-color" content="#0a0908" />
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+
+  <!-- ============ CUSTOM CURSOR + LIGHT ============ -->
+  <canvas id="cursor-light" aria-hidden="true"></canvas>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading NOIR">
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 400 90" aria-hidden="true">
+        <text x="0" y="72" class="loader-mark-text">NOIR</text>
+      </svg>
+      <div class="loader-track"><div class="loader-fill" id="loader-fill"></div></div>
+      <div class="loader-meta">
+        <span class="loader-pct" id="loader-pct">00</span>
+        <span class="loader-copy" id="loader-copy">Tuning the dark</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SKIP LINK ============ -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-nav" id="site-nav">
+    <a class="nav-mark" href="#top" data-magnetic data-magnetic-strength="0.3">NOIR</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#design" data-magnetic>Design</a>
+      <a href="#specification" data-magnetic>Specification</a>
+      <a href="#sound" data-magnetic>Sound</a>
+      <a href="#acquire" class="nav-cta" data-magnetic data-magnetic-strength="0.5">Acquire</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="#design">Design</a>
+    <a href="#specification">Specification</a>
+    <a href="#sound">Sound</a>
+    <a href="#acquire">Acquire</a>
+  </div>
+
+  <main id="main" id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" data-section="hero">
+      <div class="hero-media">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay muted loop playsinline
+          poster="/assets/video/hero-reveal-poster.jpg"
+          preload="none"
+        >
+          <source src="/assets/video/hero-reveal.mp4" type="video/mp4" />
+        </video>
+        <picture>
+          <source srcset="/assets/images/product-hero-34.webp" type="image/webp" />
+          <img class="hero-fallback" src="/assets/images/product-hero-34.jpg" alt="" aria-hidden="true" />
+        </picture>
+        <div class="hero-scrim"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+      </div>
+
+      <div class="frame-corner frame-tl" aria-hidden="true"></div>
+      <div class="frame-corner frame-tr" aria-hidden="true"></div>
+      <div class="frame-corner frame-bl" aria-hidden="true"></div>
+      <div class="frame-corner frame-br" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow" data-reveal-text>NOIR &mdash; First Edition, Obsidian</p>
+        <h1 class="hero-title" data-reveal-text>
+          <span class="line">Sound cut</span>
+          <span class="line"><em>from shadow.</em></span>
+        </h1>
+        <p class="hero-sub" data-reveal-text>
+          A wireless speaker built the way a scene is lit &mdash; one true source,
+          everything else left in shadow.
+        </p>
+        <div class="hero-actions" data-reveal-text>
+          <a href="#acquire" class="btn btn-primary" data-magnetic data-magnetic-strength="0.4">
+            Acquire &mdash; $1,890
+          </a>
+          <button class="btn btn-ghost" id="sound-toggle" data-magnetic aria-pressed="false">
+            <span class="btn-ghost-icon" aria-hidden="true"></span>
+            Play the room tone
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-cue-line"><div class="scroll-cue-dot"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ REVEAL (pinned scroll scene) ============ -->
+    <section class="reveal" id="design" data-section="reveal">
+      <div class="reveal-pin">
+        <div class="reveal-media">
+          <picture>
+            <source srcset="/assets/images/product-hero-34.webp" type="image/webp" />
+            <img id="reveal-img" src="/assets/images/product-hero-34.jpg" alt="NOIR speaker emerging from darkness, three-quarter view, obsidian aluminum shell with brass mesh and walnut base" />
+          </picture>
+          <div class="reveal-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="reveal-copy">
+          <p class="eyebrow eyebrow-light">01 &mdash; The Idea</p>
+          <h2 class="reveal-title">
+            <span data-split-line>It does not compete</span>
+            <span data-split-line>with the room.</span>
+            <span data-split-line class="reveal-title-accent">It commands it.</span>
+          </h2>
+          <p class="reveal-body">
+            Most speakers disappear into a shelf. NOIR was designed to be looked at &mdash;
+            a single sculptural object, finished in the same three materials a
+            cinematographer reaches for: brushed aluminum, aged brass, dark walnut.
+            When the lights go down, the only glow left in the room is its own.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPLODED VIEW (pinned scroll scene) ============ -->
+    <section class="exploded" id="anatomy" data-section="exploded">
+      <div class="exploded-pin">
+        <header class="exploded-header">
+          <p class="eyebrow eyebrow-light">02 &mdash; Anatomy</p>
+          <h2 class="exploded-title">Seven components.<br />One instrument.</h2>
+        </header>
+
+        <div class="exploded-stage">
+          <picture>
+            <source srcset="/assets/images/exploded-view.webp" type="image/webp" />
+            <img id="exploded-img" src="/assets/images/exploded-view.jpg" alt="Exploded technical view of the NOIR speaker showing its internal components separated along a vertical axis: walnut base, passive radiators, aluminum shell, driver, amplifier board, brass mesh, and light ring" />
+          </picture>
+        </div>
+
+        <ol class="exploded-list" id="exploded-list">
+          <li data-layer="0"><span class="exploded-num">01</span><span class="exploded-label">Walnut base &amp; isolation feet</span></li>
+          <li data-layer="1"><span class="exploded-num">02</span><span class="exploded-label">Dual passive radiators</span></li>
+          <li data-layer="2"><span class="exploded-num">03</span><span class="exploded-label">Aircraft&#8209;grade aluminum shell</span></li>
+          <li data-layer="3"><span class="exploded-num">04</span><span class="exploded-label">105mm long&#8209;throw driver</span></li>
+          <li data-layer="4"><span class="exploded-num">05</span><span class="exploded-label">24&#8209;bit DAC &amp; Class D amplifier</span></li>
+          <li data-layer="5"><span class="exploded-num">06</span><span class="exploded-label">Perforated brass acoustic mesh</span></li>
+          <li data-layer="6"><span class="exploded-num">07</span><span class="exploded-label">Ambient light ring</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="benefits" id="benefits" data-section="benefits">
+      <header class="section-head">
+        <p class="eyebrow">03 &mdash; What it does</p>
+        <h2 data-split-words>Engineered quietly.<br />Felt immediately.</h2>
+      </header>
+
+      <div class="benefits-grid">
+        <article class="benefit-card benefit-card--lg" data-tilt>
+          <div class="benefit-media" style="background-image:url('/assets/images/tex-brass.webp')"></div>
+          <div class="benefit-copy">
+            <h3>Room&#8209;filling from a single point</h3>
+            <p>A 360&deg; acoustic waveguide throws sound off every wall in the room evenly, so there is no wrong seat &mdash; only one speaker to place, once.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card" data-tilt>
+          <div class="benefit-copy">
+            <h3>Hears the room, adjusts itself</h3>
+            <p>A calibration microphone listens to the space on first power&#8209;on and re&#8209;tunes bass response to the walls around it.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card" data-tilt>
+          <div class="benefit-copy">
+            <h3>48 hours between charges</h3>
+            <p>A single evening&#8217;s listening costs it almost nothing. Two full days of music on one charge, at conversational volume.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card benefit-card--wide" data-tilt>
+          <div class="benefit-media" style="background-image:url('/assets/images/product-lifestyle.webp')"></div>
+          <div class="benefit-copy">
+            <h3>Wireless, wired, whichever the room calls for</h3>
+            <p>Wi&#8209;Fi and Bluetooth&nbsp;5.4 for everyday listening, with an optical input on the base for a turntable, television, or anything with a cable still attached to it.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SPECIFICATION ============ -->
+    <section class="spec" id="specification" data-section="spec">
+      <header class="section-head">
+        <p class="eyebrow">04 &mdash; Specification</p>
+        <h2 data-split-words>Every number, measured.<br />Nothing rounded up.</h2>
+      </header>
+
+      <div class="spec-table" role="table" aria-label="NOIR technical specification">
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Driver configuration</span>
+          <span class="spec-val" role="cell">105mm long&#8209;throw woofer &middot; 19mm silk&#8209;dome tweeter &middot; dual 105mm passive radiators</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Frequency response</span>
+          <span class="spec-val" role="cell">42Hz &ndash; 24kHz (&plusmn;3dB)</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Amplification</span>
+          <span class="spec-val" role="cell">120W total &middot; Class D, bi&#8209;amped &middot; 24&#8209;bit / 96kHz DAC</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Connectivity</span>
+          <span class="spec-val" role="cell">Wi&#8209;Fi 6 &middot; Bluetooth 5.4 aptX Adaptive &middot; TOSLINK optical in &middot; USB&#8209;C</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Battery</span>
+          <span class="spec-val" role="cell">48 hours at conversational volume &middot; USB&#8209;C fast charge, 0&ndash;80% in 70 minutes</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Materials</span>
+          <span class="spec-val" role="cell">Anodized aircraft&#8209;grade aluminum &middot; oiled American walnut &middot; solid brass mesh</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">Dimensions</span>
+          <span class="spec-val" role="cell">96mm &times; 96mm &times; 320mm &middot; 2.4kg</span>
+        </div>
+        <div class="spec-row" role="row">
+          <span class="spec-key" role="columnheader">In the box</span>
+          <span class="spec-val" role="cell">NOIR speaker &middot; USB&#8209;C cable &middot; felt travel sleeve &middot; calibration card</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COLOR / MATERIAL SELECTOR ============ -->
+    <section class="finish" id="finish" data-section="finish">
+      <header class="section-head">
+        <p class="eyebrow">05 &mdash; Finish</p>
+        <h2 data-split-words>Four finishes.<br />One shadow.</h2>
+      </header>
+
+      <div class="finish-stage">
+        <div class="finish-media">
+          <img id="finish-img" src="/assets/images/product-hero-34.webp" alt="NOIR speaker in the selected finish" />
+          <div class="finish-glow" aria-hidden="true"></div>
+        </div>
+
+        <div class="finish-panel">
+          <p class="finish-current" id="finish-current-name">Obsidian</p>
+          <p class="finish-current-desc" id="finish-current-desc">Matte black anodized aluminum with a warm brass mesh &mdash; the original.</p>
+
+          <div class="finish-swatches" role="radiogroup" aria-label="Choose a finish">
+            <button class="swatch" style="--swatch:#141210" data-finish="obsidian" data-name="Obsidian" data-desc="Matte black anodized aluminum with a warm brass mesh — the original." data-img="/assets/images/product-hero-34.webp" role="radio" aria-checked="true" data-magnetic>
+              <span class="swatch-chip"></span><span class="swatch-label">Obsidian</span>
+            </button>
+            <button class="swatch" style="--swatch:#6b7079" data-finish="graphite" data-name="Graphite Steel" data-desc="Cool brushed steel mesh over a charcoal shell, for rooms with less warmth to spare." data-img="/assets/images/color-graphite.webp" role="radio" aria-checked="false" data-magnetic>
+              <span class="swatch-chip"></span><span class="swatch-label">Graphite Steel</span>
+            </button>
+            <button class="swatch" style="--swatch:#a35a34" data-finish="bronze" data-name="Ember Bronze" data-desc="Warm bronze mesh and a cognac leather&#8209;wrapped base, for late&#8209;evening rooms." data-img="/assets/images/color-bronze.webp" role="radio" aria-checked="false" data-magnetic>
+              <span class="swatch-chip"></span><span class="swatch-label">Ember Bronze</span>
+            </button>
+            <button class="swatch" style="--swatch:#e7ded0" data-finish="ivory" data-name="Bone Ivory" data-desc="A pale bone shell with the same brass mesh, for rooms that already have their light." data-img="/assets/images/color-ivory.webp" role="radio" aria-checked="false" data-magnetic>
+              <span class="swatch-chip"></span><span class="swatch-label">Bone Ivory</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOUND VISUALIZATION ============ -->
+    <section class="sound" id="sound" data-section="sound">
+      <header class="section-head section-head--light">
+        <p class="eyebrow eyebrow-light">06 &mdash; Sound</p>
+        <h2 data-split-words>Listen to the shape<br />of the room.</h2>
+        <p class="section-lede">
+          NOIR generates a short ambient tone in your browser right now &mdash;
+          not a recording &mdash; so what you see below is the sound
+          actually being produced, not an animation of one.
+        </p>
+      </header>
+
+      <div class="sound-stage">
+        <canvas id="sound-canvas" aria-hidden="true"></canvas>
+        <div class="sound-controls">
+          <button id="sound-play" class="btn btn-primary btn-sound" data-magnetic aria-pressed="false">
+            <span class="btn-sound-icon" id="sound-play-icon" aria-hidden="true"></span>
+            <span id="sound-play-label">Play room tone</span>
+          </button>
+          <label class="sound-vol">
+            <span>Level</span>
+            <input type="range" id="sound-volume" min="0" max="100" value="55" aria-label="Volume" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDITORIAL / REVIEWS ============ -->
+    <section class="press" id="press" data-section="press">
+      <header class="section-head">
+        <p class="eyebrow">07 &mdash; In the press</p>
+      </header>
+
+      <div class="press-grid">
+        <figure class="press-quote" data-tilt>
+          <blockquote>
+            <p>&ldquo;The first speaker in years that feels chosen for a room, not
+            just placed in one.&rdquo;</p>
+          </blockquote>
+          <figcaption>Listen After Dark <span>&mdash; Editors&rsquo; Choice</span></figcaption>
+        </figure>
+
+        <figure class="press-quote press-quote--offset" data-tilt>
+          <blockquote>
+            <p>&ldquo;NOIR treats acoustic engineering like set design. It shows.&rdquo;</p>
+          </blockquote>
+          <figcaption>Studio &amp; Sound Quarterly</figcaption>
+        </figure>
+
+        <figure class="press-quote" data-tilt>
+          <blockquote>
+            <p>&ldquo;A rare object that improves a room even switched off.&rdquo;</p>
+          </blockquote>
+          <figcaption>Object of Design <span>&mdash; Annual Selection</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="cta" id="acquire" data-section="cta">
+      <div class="cta-bg" style="background-image:url('/assets/images/bg-noir-room.webp')"></div>
+      <div class="cta-scrim" aria-hidden="true"></div>
+      <div class="cta-content">
+        <p class="eyebrow eyebrow-light">08 &mdash; Acquire</p>
+        <h2 class="cta-title" data-split-words>
+          Some rooms need light.<br />Yours needs NOIR.
+        </h2>
+        <div class="cta-price">
+          <span class="cta-price-num">$1,890</span>
+          <span class="cta-price-note">Or $158/mo for 12 months &middot; free shipping &middot; 30&#8209;night return</span>
+        </div>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary btn-lg" data-magnetic data-magnetic-strength="0.45">Acquire NOIR &mdash; Obsidian</a>
+          <a href="#finish" class="btn btn-ghost btn-lg" data-magnetic>Compare finishes</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-mark">NOIR</span>
+      <nav aria-label="Footer">
+        <a href="#design" data-magnetic>Design</a>
+        <a href="#specification" data-magnetic>Specification</a>
+        <a href="#sound" data-magnetic>Sound</a>
+        <a href="#acquire" data-magnetic>Acquire</a>
+      </nav>
+      <div class="footer-social" aria-label="Social">
+        <a href="#" aria-label="Instagram" data-magnetic>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        </a>
+        <a href="#" aria-label="X (Twitter)" data-magnetic>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 3H22l-7.6 8.7L23 21h-6.9l-5.4-6.6L4.6 21H1.5l8.2-9.4L1 3h7l4.9 6.1L18.9 3Zm-1.2 16.2h1.7L7.4 4.7H5.6l12.1 14.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NOIR Audio. A design concept, engineered as if it shipped.</p>
+      <p class="footer-credit">Visual identity &amp; interaction design by this build.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/scripts/main.ts"></script>
+</body>
+</html>

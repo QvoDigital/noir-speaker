@@ -1,0 +1,106 @@
+.exploded {
+  position: relative;
+  height: 380vh;
+  background: var(--ink);
+  background-image: radial-gradient(ellipse at 50% 20%, rgba(201,162,75,0.06), transparent 60%);
+}
+
+.exploded-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  align-items: center;
+  padding: var(--sp-24) var(--sp-8) var(--sp-8);
+}
+
+.exploded-header {
+  grid-column: 1;
+  align-self: start;
+  padding-top: var(--sp-8);
+}
+
+.exploded-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.12;
+  color: var(--bone);
+}
+
+.exploded-stage {
+  grid-column: 2;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exploded-stage img {
+  max-height: 82svh;
+  width: auto;
+  object-fit: contain;
+  will-change: transform;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6));
+}
+
+.exploded-list {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  align-self: center;
+  border-left: 1px solid var(--line);
+  padding-left: var(--sp-6);
+}
+
+.exploded-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  opacity: 0.35;
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+  transform: translateX(6px);
+}
+
+.exploded-list li.is-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.exploded-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--brass);
+  flex: none;
+}
+
+.exploded-label {
+  font-size: 0.98rem;
+  color: var(--bone);
+}
+
+@media (max-width: 980px) {
+  .exploded { height: 320vh; }
+  .exploded-pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: var(--sp-16) var(--sp-5) var(--sp-8);
+    gap: var(--sp-6);
+  }
+  .exploded-header { grid-column: 1; padding-top: 0; }
+  .exploded-stage { grid-column: 1; }
+  .exploded-stage img { max-height: 46svh; }
+  .exploded-list {
+    grid-column: 1;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: var(--sp-4);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+  }
+}

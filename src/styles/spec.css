@@ -1,0 +1,65 @@
+.spec {
+  position: relative;
+  padding: var(--sp-32) var(--sp-8);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.spec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/tex-walnut.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.spec > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spec-table {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  border-top: 1px solid var(--line-strong);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: var(--sp-6);
+  padding: var(--sp-6) 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.spec-row:hover {
+  background: rgba(201, 162, 75, 0.04);
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--smoke);
+  text-transform: uppercase;
+}
+
+.spec-val {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--bone);
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .spec { padding: var(--sp-24) var(--sp-5); }
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+}

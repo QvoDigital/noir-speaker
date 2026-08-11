@@ -1,0 +1,86 @@
+.reveal {
+  position: relative;
+  height: 300vh; /* scroll runway for the pinned scene */
+  background: var(--void);
+}
+
+.reveal-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  overflow: hidden;
+}
+
+.reveal-media {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.reveal-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(1.12) translateY(4%);
+  will-change: transform, filter;
+}
+
+.reveal-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 45%, transparent 30%, rgba(6,5,4,0.75) 100%),
+    linear-gradient(90deg, rgba(6,5,4,0.15) 0%, rgba(6,5,4,0.85) 92%);
+}
+
+.reveal-copy {
+  position: relative;
+  z-index: 2;
+  padding: var(--sp-8) var(--sp-16) var(--sp-8) var(--sp-8);
+}
+
+.reveal-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3.4rem);
+  line-height: 1.32;
+  color: var(--bone);
+  margin-bottom: var(--sp-8);
+}
+
+.reveal-title span[data-split-line] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em; /* room for italic swashes/descenders below the line box */
+}
+
+.reveal-title-accent {
+  color: var(--brass-bright);
+  font-style: italic;
+  padding-bottom: 0.22em;
+}
+
+.reveal-body {
+  max-width: 42ch;
+  color: var(--bone-dim);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .reveal { height: 240vh; }
+  .reveal-pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46% 54%;
+  }
+  .reveal-copy { padding: var(--sp-6) var(--sp-5); }
+  .reveal-media img { object-position: 50% 30%; }
+  .reveal-vignette {
+    background: linear-gradient(180deg, rgba(6,5,4,0.1) 40%, rgba(6,5,4,0.95) 100%);
+  }
+}

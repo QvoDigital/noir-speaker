@@ -1,0 +1,68 @@
+:root {
+  /* ===== Color — "one warm source, everything else in shadow" ===== */
+  --void:        #0a0908;   /* base background, warm near-black, never pure #000 */
+  --ink:         #14110d;   /* panel surface */
+  --ink-2:       #1c1811;   /* elevated surface / cards */
+  --ink-3:       #241f17;   /* hover surface */
+  --brass:       #c9a24b;   /* key light / primary accent */
+  --brass-bright:#e6c473;   /* hover / bright accent */
+  --brass-dim:   #8c7238;   /* muted brass, borders */
+  --ember:       #8a4a2e;   /* deep warm shadow accent */
+  --bone:        #ede6d6;   /* primary text — warm off-white, never pure white */
+  --bone-dim:    #b7ad99;   /* secondary text */
+  --smoke:       #6f695c;   /* tertiary text / muted */
+  --line:        rgba(237, 230, 214, 0.12);
+  --line-strong: rgba(237, 230, 214, 0.22);
+  --scrim:       rgba(6, 5, 4, 0.66);
+
+  /* ===== Type ===== */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --fs-eyebrow: clamp(0.7rem, 0.66rem + 0.2vw, 0.8rem);
+  --fs-body:    clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lede:    clamp(1.15rem, 1.05rem + 0.5vw, 1.5rem);
+  --fs-h2:      clamp(2.25rem, 1.7rem + 2.4vw, 4.5rem);
+  --fs-hero:    clamp(3rem, 1.8rem + 5.5vw, 8rem);
+  --fs-num:     clamp(0.8rem, 0.76rem + 0.2vw, 0.95rem);
+
+  /* ===== Space (8pt-derived, generous — cinematic pacing) ===== */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+  --sp-48: 12rem;
+
+  --container: min(1440px, 92vw);
+  --container-narrow: min(880px, 88vw);
+
+  /* ===== Motion ===== */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.2s;
+  --dur-med: 0.5s;
+  --dur-slow: 0.9s;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --z-cursor: 9000;
+  --z-loader: 8000;
+  --z-nav: 500;
+  --z-content: 10;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --sp-24: 4rem;
+    --sp-32: 5rem;
+    --sp-48: 6rem;
+  }
+}

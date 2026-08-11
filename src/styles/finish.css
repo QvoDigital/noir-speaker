@@ -1,0 +1,111 @@
+.finish {
+  padding: var(--sp-32) var(--sp-8);
+  background: var(--void);
+}
+
+.finish-stage {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--sp-16);
+  align-items: center;
+}
+
+.finish-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.finish-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-in-out);
+}
+
+.finish-media img.is-leaving {
+  opacity: 0;
+}
+
+.finish-glow {
+  position: absolute;
+  inset: -20% -20% auto auto;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, var(--swatch-glow, var(--brass)) 0%, transparent 70%);
+  opacity: 0.18;
+  pointer-events: none;
+  transition: background var(--dur-med) var(--ease-out);
+}
+
+.finish-current {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--bone);
+  margin-bottom: var(--sp-3);
+}
+
+.finish-current-desc {
+  color: var(--bone-dim);
+  max-width: 42ch;
+  margin-bottom: var(--sp-8);
+  min-height: 3.2em;
+}
+
+.finish-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  text-align: left;
+}
+
+.swatch:hover {
+  border-color: var(--line-strong);
+  background: rgba(237,230,214,0.02);
+}
+
+.swatch[aria-checked="true"] {
+  border-color: var(--swatch, var(--brass));
+  background: rgba(201,162,75,0.06);
+}
+
+.swatch-chip {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid rgba(255,255,255,0.15);
+  flex: none;
+}
+
+.swatch-label {
+  font-size: 0.88rem;
+  color: var(--bone);
+}
+
+@media (max-width: 900px) {
+  .finish { padding: var(--sp-24) var(--sp-5); }
+  .finish-stage {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+  .finish-media { aspect-ratio: 4 / 3; }
+}
